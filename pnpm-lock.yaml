@@ -1,0 +1,61 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+  injectWorkspacePackages: true
+
+importers:
+
+  .: {}
+
+  packages/a:
+    dependencies:
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+
+  packages/b:
+    dependencies:
+      a:
+        specifier: workspace:*
+        version: file:packages/a(typescript@5.7.3)
+      typescript:
+        specifier: 5.7.3
+        version: 5.7.3
+
+  packages/c:
+    dependencies:
+      a:
+        specifier: workspace:*
+        version: link:../a
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+packages:
+
+  a@file:packages/a:
+    resolution: {directory: packages/a, type: directory}
+    peerDependencies:
+      typescript: ^5.7.3
+
+  typescript@5.7.3:
+    resolution: {integrity: sha512-84MVSjMEHP+FQRPy3pX9sTVV/INIex71s9TL2Gm5FG/WG1SqXeKyZ0k7/blY/4FdOzI12CBy1vGc4og/eus0fw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+snapshots:
+
+  a@file:packages/a(typescript@5.7.3):
+    dependencies:
+      typescript: 5.7.3
+
+  typescript@5.7.3: {}
+
+  typescript@5.9.3: {}
